@@ -42,7 +42,7 @@ Open http://localhost:8000 (or `http://<your-computer's-IP>:8000` on a phone in 
 
 ## Change the texts
 
-The heading and the two sublines ("before" and "after" the reveal) are in `index.html`. The "Hier rubbeln ✨" hint on the gold is `HINT_TEXT` in `app.js`.
+The heading and the two sublines ("before" and "after" the reveal) are in `index.html`. To give one version its own heading, add `title` to its entry in `CARDS` (e.g. `title: "Frohe Weihnachten"`); versions without `title` keep the heading from `index.html`. The "Hier rubbeln ✨" hint on the gold is `HINT_TEXT` in `app.js`.
 
 ## Deploy & QR code
 

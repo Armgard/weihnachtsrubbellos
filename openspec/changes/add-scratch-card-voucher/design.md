@@ -67,7 +67,8 @@ The page is German (`<html lang="de">`), informal "du", themed around Wichteln (
 | Hint drawn on the gold | Hier rubbeln ✨ |
 
 The texts live in `index.html` / one small object in `app.js`, shared by both versions. The subline swap is a soft cross-fade, timed with the sparkles.
-- *Alternative considered:* per-version sublines in `CARDS` — not needed now; easy to add later.
+- A version may override the heading with an optional `title` in its `CARDS` entry (the Tropical Islands card uses "Frohe Weihnachten"); app.js swaps the `<h1>` and document title before the picture loads.
+- *Alternative considered:* per-version sublines in `CARDS` — not needed now; easy to add the same way.
 
 ### Hosting: GitHub Pages from repo root
 Files live at the repo root; Pages serves `main` / root. QR codes point at `https://<user>.github.io/<repo>/` and `…/?v=b`, generated with any QR generator (documented in README; no tooling committed).

@@ -3,10 +3,16 @@
    Each entry is one voucher version. "default" is shown when the link has
    no ?v=... (or an unknown one). Open version "b" with  .../?v=b
    To use your own picture: put it into the cards/ folder and change "img".
+   Optional "title": heading above the card for this version
+   (leave it out to keep "Deine Wichtelüberraschung 🎁" from index.html).
    ========================================================================== */
 const CARDS = {
-  default: { img: "cards/gutschein-tropical-islands.jpg", alt: "Gutschein für eine Übernachtung im Tropical Island mit Malin und Tante Elli" },
-  b:       { img: "cards/card-b.svg", alt: "Wichtelgutschein (Version B)" },
+  default: {
+    img: "cards/gutschein-tropical-islands.jpg",
+    alt: "Gutschein für eine Übernachtung im Tropical Island mit Malin und Tante Elli",
+    title: "Frohe Weihnachten",
+  },
+  b: { img: "cards/card-b.svg", alt: "Wichtelgutschein (Version B)" },
 };
 /* ========================================================================== */
 
@@ -313,6 +319,10 @@ window.addEventListener("resize", () => {
 
 function start() {
   const card = selectCard();
+  if (card.title) {
+    document.querySelector("h1").textContent = card.title;
+    document.title = card.title;
+  }
   img.alt = card.alt || "";
   img.addEventListener("load", () => {
     if (img.naturalWidth && img.naturalHeight) {
