@@ -220,6 +220,11 @@ body {
   user-select: text;
 }
 
+.back-scroll.more {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3.5em), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 3.5em), transparent);
+}
+
 .back h2 {
   margin: 0 0 0.6em;
   font-size: clamp(1.3rem, 6vw, 1.8rem);

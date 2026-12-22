@@ -20,7 +20,12 @@
 
 - [x] 4.1 Document in `README.md` how to set, change or remove the back text (`back`, `title`, `text`, blank lines for paragraphs, keep it short); verify the README example matches the code
 
-## 5. Deploy and check
+## 5. Feedback round
 
-- [x] 5.1 Commit and push to GitHub Pages; verify on the live URL `?v=b` that the back can be flipped to and back, and the default card is unchanged
-- [x] 5.2 Owner checks version B on a real phone: reveal, turn over, scroll the back, turn back
+- [x] 5.1 Add the bottom-edge fade on the back while more text follows; verify in the headless run that the fade is present at the top of a long text and gone at its end, and by screenshot
+- [x] 5.2 Raise the automatic reveal threshold to about 90% (spec delta for `scratch-card`); verify erasing 85% keeps the gold, 92% reveals, and a full rub still reveals
+
+## 6. Deploy and check
+
+- [x] 6.1 Commit and push to GitHub Pages; verify on the live URL `?v=b` that the back can be flipped to and back, and the default card is unchanged
+- [x] 6.2 Owner checks version B on a real phone: reveal, turn over, scroll the back, turn back

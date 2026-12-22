@@ -37,7 +37,7 @@ Die Bex
 /* ========================================================================== */
 
 const HINT_TEXT = "Hier rubbeln ✨";
-const REVEAL_THRESHOLD = 0.55; // share of gold that must be rubbed off
+const REVEAL_THRESHOLD = 0.9;  // share of gold that must be rubbed off before the rest disappears
 const BRUSH_RADIUS = 22;       // CSS px, about a fingertip
 const CHECK_INTERVAL = 250;    // ms between "how much is rubbed off?" checks
 
@@ -82,6 +82,7 @@ function setupCanvas() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   paintGold(cssW, cssH);
   cardEl.classList.add("ready");
+  updateScrollHint();
 }
 
 function paintGold(w, h) {
@@ -278,7 +279,14 @@ function renderBack(back) {
   }
   cardEl.classList.add("has-back");
   actions.hidden = false;
+  backScroll.addEventListener("scroll", updateScrollHint, { passive: true });
   return true;
+}
+
+// soft fade at the bottom edge while there is more text below
+function updateScrollHint() {
+  const more = backScroll.scrollTop + backScroll.clientHeight < backScroll.scrollHeight - 4;
+  backScroll.classList.toggle("more", more);
 }
 
 function setFlipped(toBack) {
@@ -382,6 +390,7 @@ let resizeTimer = 0;
 window.addEventListener("resize", () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => {
+    updateScrollHint();
     if (revealed || !cardEl.classList.contains("ready")) return;
     const rect = cardEl.getBoundingClientRect();
     if (Math.abs(rect.width - cssW) > 1 || Math.abs(rect.height - cssH) > 1) {

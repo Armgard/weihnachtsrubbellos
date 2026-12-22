@@ -56,6 +56,12 @@ The back side SHALL have the same size and shape as the card, show an optional h
 - **WHEN** the user swipes up or down on the back side
 - **THEN** the text scrolls and the card is not turned over
 
+#### Scenario: Hint that more text follows
+- **GIVEN** a back text longer than the card can show
+- **WHEN** the back side is shown and not scrolled to the end
+- **THEN** the text fades out softly at the bottom edge of the card
+- **AND** the fade disappears once the end of the text is reached
+
 ### Requirement: Turning the card back
 While the back is shown, the system SHALL offer a "Zurück" control that turns the card back to the picture; turning over SHALL be repeatable any number of times.
 

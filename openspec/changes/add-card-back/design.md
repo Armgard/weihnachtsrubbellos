@@ -55,6 +55,13 @@ Cream paper background (`#fbf3dd` with a subtle radial tint), double gold frame 
 ### Interaction with the scratch layer
 Before the reveal nothing changes: the flip button is hidden and not focusable (`disabled`), the front-face tap listener ignores taps, and the scratch canvas keeps `touch-action: none`. After the reveal the canvas already has `pointer-events: none`, so taps reach the front face. The back face is `aria-hidden` and `inert` while the front is shown (and vice versa), so screen readers and keyboard focus only reach the visible side.
 
+### Scroll hint on the back
+While `scrollTop + clientHeight < scrollHeight` (minus a few px), `.back-scroll` gets a `.more` class that applies a `mask-image` (with `-webkit-` prefix) fading the bottom ~3.5em to transparent. The mask sits on the scroll container's box, so the text scrolls underneath a fixed fade. The class is updated on scroll (passive listener), after the card is sized, and on resize. Versions without a back never get the class.
+- *Alternative:* an arrow or "weiterlesen" hint — more visual noise; the fade is the familiar pattern on phones.
+
+### Reveal threshold raised to 90%
+Recipient feedback: the reveal ended too early. `REVEAL_THRESHOLD` goes from 0.55 to 0.9. The sampling estimate (48×64 probe, alpha < 128) is accurate to about ±1% in tests, so 85% stays covered and 92% reveals. 90% still leaves the last few corners and edges to the automatic reveal, so nobody has to hunt for tiny gold specks.
+
 ### Reduced motion
 `@media (prefers-reduced-motion: reduce)` sets the `.card-inner` transition to none: the class toggle swaps sides instantly.
 
