@@ -4,7 +4,7 @@ A small Christmas voucher in the style of a "Rubbellos": scan the QR code, rub o
 
 - Plain static files (`index.html`, `style.css`, `app.js`, `cards/`). No build step, no backend.
 - The gold comes back on every reload, so the same link works any number of times for anyone.
-- Up to two versions: `…/` shows the default card, `…/?v=b` shows card B.
+- Up to three versions: `…/` shows the default card, `…/?v=b` card B, `…/?v=c` card C. Versions can share a picture (B and C do) and differ only in their texts.
 
 ## Try it locally
 
@@ -32,9 +32,9 @@ Open http://localhost:8000 (or `http://<your-computer's-IP>:8000` on a phone in 
    };
    ```
 
-   - `default` is the card for the plain link, `b` is the card for `?v=b`.
+   - `default` is the card for the plain link, `b` is the card for `?v=b`, `c` for `?v=c`.
    - `alt` is a short description for screen readers.
-   - Only need one version? Just ignore `b`.
+   - Only need one version? Just ignore `b` and `c`.
 
 4. Reload the page and rub to check it. If the page says *"Bild nicht gefunden: …"*, the path in `app.js` doesn't match the file name. Watch upper/lower case: on a Mac a wrong case still works locally, but online on GitHub Pages it won't.
 
@@ -46,7 +46,7 @@ The heading and the two sublines ("before" and "after" the reveal) are in `index
 
 ## Text on the back of the card
 
-A version can have a back side with a longer message. After the card is rubbed free, an **"Umdrehen ↻"** button appears; tapping it (or the picture) turns the card over, **"Zurück ↺"** turns it back. Add `back` to the version's entry in `CARDS` in `app.js`:
+A version can have a back side with a longer message. After the card is rubbed free, an **"Umdrehen ↻"** button appears; tapping it (or the picture) turns the card over with a burst of golden sparkles, and little stars twinkle in the frame around the text. **"Zurück ↺"** turns it back. Add `back` to the version's entry in `CARDS` in `app.js`:
 
 ```js
 b: {
@@ -76,7 +76,7 @@ Frohe Weihnachten!`,
 2. On GitHub: *Settings → Pages → Build and deployment → Source: Deploy from a branch*, choose `main` and `/ (root)`, then save.
 3. After a minute the page is live at `https://<your-user>.github.io/<repo-name>/`.
 
-   Note: on a free account the repository has to be **public** for Pages. The URL is not secret either: anyone who has it (or guesses `?v=b`) can open the voucher.
+   Note: on a free account the repository has to be **public** for Pages. The URL is not secret either: anyone who has it (or guesses `?v=b` / `?v=c`) can open the voucher.
 
 **Alternative:** drag the folder onto https://app.netlify.com/drop.
 
@@ -85,6 +85,7 @@ Frohe Weihnachten!`,
 ```sh
 qrencode -o qr-default.png -s 12 "https://<your-user>.github.io/<repo-name>/"
 qrencode -o qr-b.png       -s 12 "https://<your-user>.github.io/<repo-name>/?v=b"
+qrencode -o qr-c.png       -s 12 "https://<your-user>.github.io/<repo-name>/?v=c"
 ```
 
 Scan each code with a real phone, rub to the full reveal, and reload once to check that the gold is back. The QR codes stay valid when you swap pictures later, because the URLs don't change.

@@ -33,6 +33,26 @@ Die Bex
 (und die Elli natürlich auch)`,
     },
   },
+  c: {
+    img: "cards/gutschein-leutasch.jpg",
+    alt: "Gutschein für ein Geschwisterwochenende im Schnee vom 16.–18. Januar im Hotel Kristall in Leutasch",
+    back: {
+      title: "Liebe Hanni,",
+      text: `dein Wichtel war dieses Jahr nicht brav: Er hat bewusst gelogen, geschummelt und andere Menschen – insbesondere die Wichtelfee – zur Täuschung verleitet!
+
+Das alles geschah aber für einen hoffentlich guten Zweck: Bex und ich waren vor einem Jahr von unserem Aufenthalt im Hotel Kristall so begeistert, dass wir beschlossen haben, dass wir da unbedingt mal zu viert hinmüssen.
+
+Also wurde der Plan von Bex’ angeblicher Geburtstagsfeier erdacht, Fleur zur Manipulation der Wichtellotterie überredet, und zack – nun haben wir alle vier Zeit, vom 15. bis 17. Januar 2027 ein hoffentlich herrliches Winterwochenende in Leutasch in ungewohntem Luxus zu verbringen!
+
+Pack den Badeanzug ein, der Infinitypool auf dem Dach muss besucht werden (und das geht auch bei jedem Wetter). Dann noch ein Stoßgebet für Sonne und Schnee nach oben schicken, damit wir auch auf die Langlaufloipe kommen. Das war’s an Vorbereitung!
+
+Bex und ich freuen uns schon gewaltig – Daniel und du hoffentlich auch.
+
+Frohe Weihnachten wünscht
+die Elli
+(und die Bex natürlich auch)`,
+    },
+  },
 };
 /* ========================================================================== */
 
@@ -53,6 +73,7 @@ const sparkleCanvas = document.getElementById("sparkles");
 const subline = document.getElementById("subline");
 const ctx = scratch.getContext("2d");
 
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let revealed = false;
 let hasBack = false;
 let cssW = 0;
@@ -277,10 +298,37 @@ function renderBack(back) {
     p.textContent = para.trim();
     backScroll.append(p);
   }
+  addBackStars();
   cardEl.classList.add("has-back");
   actions.hidden = false;
   backScroll.addEventListener("scroll", updateScrollHint, { passive: true });
   return true;
+}
+
+// small golden stars twinkling in the frame of the back (never over the text)
+const BACK_STARS = [
+  // [left, top, size px, delay s]
+  ["13px", "13px", 20, 0], ["calc(100% - 13px)", "13px", 20, 1.1],
+  ["13px", "calc(100% - 13px)", 20, 1.7], ["calc(100% - 13px)", "calc(100% - 13px)", 20, 0.5],
+  ["32%", "13px", 13, 0.8], ["70%", "13px", 14, 2.0],
+  ["28%", "calc(100% - 13px)", 14, 1.4], ["66%", "calc(100% - 13px)", 13, 0.3],
+  ["13px", "38%", 13, 2.2], ["13px", "68%", 14, 0.9],
+  ["calc(100% - 13px)", "30%", 14, 1.9], ["calc(100% - 13px)", "62%", 13, 0.6],
+];
+
+function addBackStars() {
+  const layer = document.createElement("div");
+  layer.className = "back-stars";
+  layer.setAttribute("aria-hidden", "true");
+  for (const [left, top, size, delay] of BACK_STARS) {
+    const star = document.createElement("span");
+    star.style.left = left;
+    star.style.top = top;
+    star.style.setProperty("--s", `${size}px`);
+    star.style.animationDelay = `${delay}s`;
+    layer.append(star);
+  }
+  backEl.append(layer);
 }
 
 // soft fade at the bottom edge while there is more text below
@@ -298,6 +346,11 @@ function setFlipped(toBack) {
   backEl.inert = !toBack;
   (toBack ? front : backEl).setAttribute("aria-hidden", "true");
   (toBack ? backEl : front).removeAttribute("aria-hidden");
+  if (toBack && !reducedMotion.matches) {
+    setTimeout(() => {
+      if (cardEl.classList.contains("flipped")) playSparkles();
+    }, 400); // when the back starts to show
+  }
 }
 
 flipBtn.addEventListener("click", () => {
@@ -312,7 +365,10 @@ front.addEventListener("click", (e) => {
 
 /* ---------- Sparkles ---------- */
 
+let sparkleRun = 0; // a new burst stops any burst still running
+
 function playSparkles() {
+  const run = ++sparkleRun;
   const sctx = sparkleCanvas.getContext("2d");
   const dpr = Math.min(window.devicePixelRatio || 1, 3);
   const vw = window.innerWidth;
@@ -338,6 +394,7 @@ function playSparkles() {
   const total = 1500;
 
   function frame(now) {
+    if (run !== sparkleRun) return;
     const t = now - start;
     sctx.clearRect(0, 0, vw, vh);
     for (const p of particles) {
@@ -360,6 +417,7 @@ function playSparkles() {
       }
       sctx.restore();
     }
+    if (run !== sparkleRun) return;
     if (t < total) {
       requestAnimationFrame(frame);
     } else {

@@ -244,6 +244,34 @@ body {
   margin-bottom: 0;
 }
 
+.back-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px rgba(212, 160, 23, 0.9));
+}
+
+.back-stars span {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  translate: -50% -50%;
+  background: radial-gradient(circle, #ffffff 0 12%, #ffe18a 30%, #c9930f 70%);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  opacity: 0.85;
+  animation: twinkle 2.4s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.card.flipped .back-stars span {
+  animation-play-state: running;
+}
+
+@keyframes twinkle {
+  0%, 100% { scale: 0.6; opacity: 0.55; }
+  50% { scale: 1.2; opacity: 1; }
+}
+
 /* ---------- Flip button ---------- */
 
 .actions {
@@ -288,6 +316,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .card-inner {
     transition: none;
+  }
+  .back-stars span {
+    animation: none;
   }
 }
 
