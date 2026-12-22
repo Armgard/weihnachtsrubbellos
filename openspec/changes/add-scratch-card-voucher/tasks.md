@@ -31,5 +31,5 @@
 
 ## 6. Deploy and end-to-end check
 
-- [ ] 6.1 Push to GitHub and enable GitHub Pages (main / root) — after the owner confirms the repo/visibility; verify the public URL serves the page
+- [x] 6.1 Push to GitHub and enable GitHub Pages (main / root) — after the owner confirms the repo/visibility; verify the public URL serves the page
 - [ ] 6.2 Generate QR codes for the default URL and `?v=b`; verify by scanning each with a real iPhone and/or Android phone, scratching to full reveal, and reloading
