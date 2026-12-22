@@ -23,14 +23,14 @@ const CARDS = {
     img: "cards/gutschein-leutasch.jpg",
     alt: "Gutschein für ein Geschwisterwochenende im Schnee vom 16.–18. Januar im Hotel Kristall in Leutasch",
     back: {
-      title: "Lorem ipsum dolor",
-      text: `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet.
+      title: "Lieber Daniel,",
+      text: `dein Wichtel war dieses Jahr nicht brav: Er hat bewusst gelogen, geschummelt und andere Menschen, insbesondere die Wichtelfee, zur Täuschung verleitet! Es war aber alles für einen hoffentlich guten Zweck: Elli und ich waren vor einem Jahr von unserem Aufenthalt im Hotel Kristall so begeistert, dass wir beschlossen haben, dass wir da mal zu viert hin müssen. Also wurde der Plan meiner angeblichen Geburtstagsfeier erdacht, Fleur zur Manipulation der Lotterie überredet, und zack – nun haben wir alle vier Zeit, ein hoffentlich herrliches Winterwochenende in ungewohntem Luxus zu verbringen!
 
-Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. Cras mattis consectetur purus sit amet fermentum.
+Pack die Badehose ein, der Pool auf dem Dach muss besucht werden (und das geht auch bei jedem Wetter). Dann noch ein Stoßgebet um Sonne und Schnee nach oben schicken. Das war’s an Vorbereitung – Elli und ich freuen uns schon gewaltig, Hanni und du hoffentlich auch.
 
-Maecenas sed diam eget risus varius blandit sit amet non magna. Vestibulum id ligula porta felis euismod semper. Nullam quis risus eget urna mollis ornare vel eu leo.
-
-Frohe Weihnachten!`,
+Frohe Weihnachten wünscht
+Die Bex
+(und die Elli natürlich auch)`,
     },
   },
 };
