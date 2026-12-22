@@ -39,7 +39,7 @@ While the user rubs the golden layer, the system SHALL NOT scroll, zoom, or othe
 - **THEN** the page stays still and only the layer is erased
 
 ### Requirement: Automatic full reveal
-Once a set share of the layer (about 55%) has been erased, the system SHALL remove the rest of the layer automatically and play a short golden sparkle effect.
+Once a set share of the layer (about 90%) has been erased, the system SHALL remove the rest of the layer automatically and play a short golden sparkle effect.
 
 #### Scenario: Threshold reached
 - **WHEN** the erased share of the layer reaches the reveal threshold
@@ -50,6 +50,11 @@ Once a set share of the layer (about 55%) has been erased, the system SHALL remo
 #### Scenario: Below threshold
 - **WHEN** the user has erased less than the reveal threshold
 - **THEN** the remaining layer stays in place
+
+#### Scenario: Most of the card rubbed free
+- **GIVEN** about 85% of the layer has been erased
+- **WHEN** the user lifts the finger
+- **THEN** the remaining gold stays in place, so the rubbing continues until about 90%
 
 ### Requirement: Layer resets on every visit
 The system SHALL show a fresh, fully covered layer every time the page is loaded, on any device, with no limit on the number of reveals.
