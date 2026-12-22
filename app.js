@@ -20,8 +20,8 @@ const CARDS = {
     after: "Juhu, das ist für dich! ✨",
   },
   b: {
-    img: "cards/card-b.svg",
-    alt: "Wichtelgutschein (Version B)",
+    img: "cards/gutschein-leutasch.jpg",
+    alt: "Gutschein für ein Geschwisterwochenende im Schnee vom 16.–18. Januar im Hotel Kristall in Leutasch",
     back: {
       title: "Lorem ipsum dolor",
       text: `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet.
