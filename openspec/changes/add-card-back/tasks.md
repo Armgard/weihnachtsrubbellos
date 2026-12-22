@@ -22,5 +22,5 @@
 
 ## 5. Deploy and check
 
-- [ ] 5.1 Commit and push to GitHub Pages; verify on the live URL `?v=b` that the back can be flipped to and back, and the default card is unchanged
+- [x] 5.1 Commit and push to GitHub Pages; verify on the live URL `?v=b` that the back can be flipped to and back, and the default card is unchanged
 - [ ] 5.2 Owner checks version B on a real phone: reveal, turn over, scroll the back, turn back
