@@ -44,6 +44,30 @@ Open http://localhost:8000 (or `http://<your-computer's-IP>:8000` on a phone in 
 
 The heading and the two sublines ("before" and "after" the reveal) are in `index.html`. To give one version its own texts, add any of `title` (heading), `before` and `after` (the line under the heading before/after the reveal) to its entry in `CARDS`, e.g. `title: "Frohe Weihnachten"`. Versions without them keep the texts from `index.html`. The "Hier rubbeln ✨" hint on the gold is `HINT_TEXT` in `app.js`.
 
+## Text on the back of the card
+
+A version can have a back side with a longer message. After the card is rubbed free, an **"Umdrehen ↻"** button appears; tapping it (or the picture) turns the card over, **"Zurück ↺"** turns it back. Add `back` to the version's entry in `CARDS` in `app.js`:
+
+```js
+b: {
+  img: "cards/card-b.svg",
+  alt: "Wichtelgutschein (Version B)",
+  back: {
+    title: "Liebe Malin,",
+    text: `Erster Absatz …
+
+Zweiter Absatz …
+
+Frohe Weihnachten!`,
+  },
+},
+```
+
+- `title` is the heading on the back (optional).
+- `text` goes between the two backticks `` ` ``. A **blank line** starts a new paragraph.
+- Keep it to a few short paragraphs; longer text scrolls inside the card.
+- To remove the back again, delete the whole `back: { … },` part. Without it there is no button and the card behaves as before.
+
 ## Deploy & QR code
 
 **GitHub Pages (free):**

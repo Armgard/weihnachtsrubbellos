@@ -19,8 +19,18 @@
 
   <main class="stage">
     <div class="card" id="card">
-      <img id="voucher" alt="" draggable="false">
-      <canvas id="scratch" tabindex="0" aria-label="Goldene Rubbelschicht – mit dem Finger rubbeln oder Enter drücken zum Aufdecken"></canvas>
+      <div class="card-inner">
+        <div class="face front" id="front">
+          <img id="voucher" alt="" draggable="false">
+          <canvas id="scratch" tabindex="0" aria-label="Goldene Rubbelschicht – mit dem Finger rubbeln oder Enter drücken zum Aufdecken"></canvas>
+        </div>
+        <div class="face back" id="back" aria-hidden="true" inert>
+          <div class="back-scroll" id="back-scroll"></div>
+        </div>
+      </div>
+    </div>
+    <div class="actions" id="actions" hidden>
+      <button type="button" class="flip" id="flip" aria-pressed="false" disabled>Umdrehen ↻</button>
     </div>
   </main>
 

@@ -7,6 +7,9 @@
      title:  heading above the card
      before: line under the heading before the reveal
      after:  line under the heading after the reveal
+     back:   text on the back of the card; after the reveal the card can be
+             turned over ("Umdrehen"). { title: "...", text: `...` }
+             A blank line in text starts a new paragraph.
    ========================================================================== */
 const CARDS = {
   default: {
@@ -16,7 +19,20 @@ const CARDS = {
     before: "Hier ist etwas für dich versteckt – rubbel es frei!",
     after: "Juhu, das ist für dich! ✨",
   },
-  b: { img: "cards/card-b.svg", alt: "Wichtelgutschein (Version B)" },
+  b: {
+    img: "cards/card-b.svg",
+    alt: "Wichtelgutschein (Version B)",
+    back: {
+      title: "Lorem ipsum dolor",
+      text: `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet.
+
+Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. Cras mattis consectetur purus sit amet fermentum.
+
+Maecenas sed diam eget risus varius blandit sit amet non magna. Vestibulum id ligula porta felis euismod semper. Nullam quis risus eget urna mollis ornare vel eu leo.
+
+Frohe Weihnachten!`,
+    },
+  },
 };
 /* ========================================================================== */
 
@@ -26,6 +42,11 @@ const BRUSH_RADIUS = 22;       // CSS px, about a fingertip
 const CHECK_INTERVAL = 250;    // ms between "how much is rubbed off?" checks
 
 const cardEl = document.getElementById("card");
+const front = document.getElementById("front");
+const backEl = document.getElementById("back");
+const backScroll = document.getElementById("back-scroll");
+const actions = document.getElementById("actions");
+const flipBtn = document.getElementById("flip");
 const img = document.getElementById("voucher");
 const scratch = document.getElementById("scratch");
 const sparkleCanvas = document.getElementById("sparkles");
@@ -33,6 +54,7 @@ const subline = document.getElementById("subline");
 const ctx = scratch.getContext("2d");
 
 let revealed = false;
+let hasBack = false;
 let cssW = 0;
 let cssH = 0;
 const lastPoints = new Map(); // pointerId -> {x, y}
@@ -231,7 +253,54 @@ function reveal() {
   subline.querySelector(".before").setAttribute("aria-hidden", "true");
   subline.querySelector(".after").removeAttribute("aria-hidden");
   playSparkles();
+  if (hasBack) {
+    setTimeout(() => {
+      flipBtn.disabled = false;
+      actions.classList.add("show");
+    }, 600);
+  }
 }
+
+/* ---------- Back side ---------- */
+
+function renderBack(back) {
+  if (!back || !(back.title || back.text)) return false;
+  if (back.title) {
+    const h = document.createElement("h2");
+    h.textContent = back.title;
+    backScroll.append(h);
+  }
+  for (const para of String(back.text || "").split(/\n\s*\n/)) {
+    if (!para.trim()) continue;
+    const p = document.createElement("p");
+    p.textContent = para.trim();
+    backScroll.append(p);
+  }
+  cardEl.classList.add("has-back");
+  actions.hidden = false;
+  return true;
+}
+
+function setFlipped(toBack) {
+  if (!revealed || !hasBack) return;
+  cardEl.classList.toggle("flipped", toBack);
+  flipBtn.textContent = toBack ? "Zurück ↺" : "Umdrehen ↻";
+  flipBtn.setAttribute("aria-pressed", String(toBack));
+  front.inert = toBack;
+  backEl.inert = !toBack;
+  (toBack ? front : backEl).setAttribute("aria-hidden", "true");
+  (toBack ? backEl : front).removeAttribute("aria-hidden");
+}
+
+flipBtn.addEventListener("click", () => {
+  setFlipped(!cardEl.classList.contains("flipped"));
+});
+
+front.addEventListener("click", (e) => {
+  // the click that ends the final rub stroke lands on the scratch canvas: ignore it
+  if (e.target === scratch) return;
+  if (!cardEl.classList.contains("flipped")) setFlipped(true);
+});
 
 /* ---------- Sparkles ---------- */
 
@@ -329,6 +398,7 @@ function start() {
   }
   if (card.before) subline.querySelector(".before").textContent = card.before;
   if (card.after) subline.querySelector(".after").textContent = card.after;
+  hasBack = renderBack(card.back);
   img.alt = card.alt || "";
   img.addEventListener("load", () => {
     if (img.naturalWidth && img.naturalHeight) {
@@ -338,8 +408,8 @@ function start() {
     requestAnimationFrame(setupCanvas);
   });
   img.addEventListener("error", () => {
-    cardEl.classList.add("missing");
-    cardEl.textContent = `Bild nicht gefunden: ${card.img}`;
+    front.classList.add("missing");
+    front.textContent = `Bild nicht gefunden: ${card.img}`;
   });
   img.src = card.img;
 }
