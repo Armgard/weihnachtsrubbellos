@@ -16,7 +16,7 @@
 - [x] 3.1 Size the canvas to the loaded image (CSS size × `devicePixelRatio`), keep the image hidden until the gold is painted, and redraw on resize/orientation change; verify there's no image flash on load and the gold covers exactly the picture, also with a temporarily swapped non-3:4 test image
 - [x] 3.2 Paint the gold layer procedurally (gradient + noise speckle + "Hier rubbeln ✨" hint); verify it looks crisp on a retina screen / 3x devtools emulation
 - [x] 3.3 Implement rubbing with Pointer Events (`destination-out`, round caps, fingertip-sized brush, line segments between points, pointer capture); verify fast swipes leave continuous strokes with mouse and touch emulation
-- [ ] 3.4 Prevent scroll/zoom while rubbing (`touch-action: none`, `overscroll-behavior: none`); verify on a real phone that vertical rubbing does not move the page
+- [x] 3.4 Prevent scroll/zoom while rubbing (`touch-action: none`, `overscroll-behavior: none`); verify on a real phone that vertical rubbing does not move the page
 
 ## 4. Reveal and celebration
 
@@ -32,4 +32,4 @@
 ## 6. Deploy and end-to-end check
 
 - [x] 6.1 Push to GitHub and enable GitHub Pages (main / root) — after the owner confirms the repo/visibility; verify the public URL serves the page
-- [ ] 6.2 Generate QR codes for the default URL and `?v=b`; verify by scanning each with a real iPhone and/or Android phone, scratching to full reveal, and reloading
+- [x] 6.2 Generate QR codes for the default URL and `?v=b`; verify by scanning each with a real iPhone and/or Android phone, scratching to full reveal, and reloading
