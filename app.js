@@ -5,7 +5,7 @@
    To use your own picture: put it into the cards/ folder and change "img".
    ========================================================================== */
 const CARDS = {
-  default: { img: "cards/card-a.svg", alt: "Wichtelgutschein von Elisabeth" },
+  default: { img: "cards/gutschein-tropical-islands.jpg", alt: "Gutschein für eine Übernachtung im Tropical Island mit Malin und Tante Elli" },
   b:       { img: "cards/card-b.svg", alt: "Wichtelgutschein (Version B)" },
 };
 /* ========================================================================== */
