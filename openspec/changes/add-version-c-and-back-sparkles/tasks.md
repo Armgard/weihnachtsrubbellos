@@ -12,5 +12,5 @@
 ## 3. Docs and deploy
 
 - [x] 3.1 Update `README.md` (three versions, `?v=c`, QR code); verify the README matches `CARDS`
-- [ ] 3.2 Commit, push, verify `?v=c` and the back sparkles on the live site, and create `qr-version-c.png` next to the other QR codes
+- [x] 3.2 Commit, push, verify `?v=c` and the back sparkles on the live site, and create `qr-version-c.png` next to the other QR codes
 - [ ] 3.3 Owner checks version C on a real phone and confirms the date in Hanni's letter
