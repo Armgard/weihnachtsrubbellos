@@ -87,7 +87,7 @@ Until the owner provides final designs, the system SHALL ship a placeholder vouc
 - **THEN** rubbing reveals a festive placeholder voucher with the texts "Wichtelgutschein" and "von Elisabeth"
 
 ### Requirement: German Wichtel-themed page texts
-The page SHALL be in German and SHALL show a heading above the card ("Deine Wichtelüberraschung 🎁" unless the version sets its own), a subline that changes when the voucher is revealed, and the hint "Hier rubbeln ✨" on the golden layer. The texts SHALL NOT name the giver.
+The page SHALL be in German and SHALL show a heading above the card, a subline that changes when the voucher is revealed, and the hint "Hier rubbeln ✨" on the golden layer. A version MAY set its own heading and sublines; otherwise the Wichtel defaults apply. The texts SHALL NOT name the giver.
 
 #### Scenario: Before the reveal
 - **WHEN** the page loads
@@ -95,10 +95,11 @@ The page SHALL be in German and SHALL show a heading above the card ("Deine Wich
 - **AND** the subline reads "Dein Wichtel hat hier etwas versteckt – rubbel es frei!"
 - **AND** the golden layer shows the hint "Hier rubbeln ✨"
 
-#### Scenario: Version with its own heading
-- **GIVEN** a version is configured with its own heading, e.g. "Frohe Weihnachten"
-- **WHEN** that version is opened
-- **THEN** the heading above the card reads "Frohe Weihnachten" instead of "Deine Wichtelüberraschung 🎁"
+#### Scenario: Version with its own texts
+- **GIVEN** a version is configured with the heading "Frohe Weihnachten" and the sublines "Hier ist etwas für dich versteckt – rubbel es frei!" / "Juhu, das ist für dich! ✨"
+- **WHEN** that version is opened and revealed
+- **THEN** the heading reads "Frohe Weihnachten"
+- **AND** the subline reads "Hier ist etwas für dich versteckt – rubbel es frei!" before the reveal and "Juhu, das ist für dich! ✨" after it
 
 #### Scenario: After the reveal
 - **WHEN** the automatic full reveal happens
