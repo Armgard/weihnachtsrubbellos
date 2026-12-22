@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 1200 1600">
+  <!-- Placeholder voucher A - replace with your own design (1200 x 1600 px, see README) -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#a3172b"/>
+      <stop offset="0.6" stop-color="#6e0d1c"/>
+      <stop offset="1" stop-color="#3a0610"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7e7a1"/>
+      <stop offset="0.35" stop-color="#d4af37"/>
+      <stop offset="0.6" stop-color="#fff1b8"/>
+      <stop offset="1" stop-color="#a8841f"/>
+    </linearGradient>
+    <linearGradient id="hat" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8283f"/>
+      <stop offset="0.55" stop-color="#c8102e"/>
+      <stop offset="1" stop-color="#8e0b20"/>
+    </linearGradient>
+    <path id="star" d="M0,-1 L0.22,-0.3 L0.95,-0.3 L0.36,0.12 L0.59,0.81 L0,0.38 L-0.59,0.81 L-0.36,0.12 L-0.95,-0.3 L-0.22,-0.3 Z"/>
+    <path id="glint" d="M0,-1 Q0.12,-0.12 1,0 Q0.12,0.12 0,1 Q-0.12,0.12 -1,0 Q-0.12,-0.12 0,-1 Z"/>
+  </defs>
+
+  <rect width="1200" height="1600" fill="url(#bg)"/>
+
+  <!-- snow -->
+  <g fill="#ffffff" opacity="0.35">
+    <circle cx="160" cy="300" r="6"/><circle cx="1040" cy="260" r="5"/><circle cx="250" cy="560" r="4"/>
+    <circle cx="980" cy="520" r="7"/><circle cx="140" cy="840" r="5"/><circle cx="1060" cy="860" r="4"/>
+    <circle cx="210" cy="1120" r="6"/><circle cx="1000" cy="1160" r="5"/><circle cx="330" cy="400" r="3"/>
+    <circle cx="880" cy="380" r="3"/><circle cx="300" cy="980" r="3"/><circle cx="920" cy="1010" r="3"/>
+  </g>
+  <g fill="#f7e7a1" opacity="0.8">
+    <use href="#glint" transform="translate(230,700) scale(18)"/>
+    <use href="#glint" transform="translate(975,690) scale(22)"/>
+    <use href="#glint" transform="translate(880,240) scale(14)"/>
+    <use href="#glint" transform="translate(300,250) scale(12)"/>
+  </g>
+
+  <!-- frame -->
+  <rect x="50" y="50" width="1100" height="1500" rx="36" fill="none" stroke="url(#gold)" stroke-width="10"/>
+  <rect x="78" y="78" width="1044" height="1444" rx="24" fill="none" stroke="url(#gold)" stroke-width="3" opacity="0.8"/>
+  <g fill="url(#gold)">
+    <use href="#star" transform="translate(110,110) scale(20)"/>
+    <use href="#star" transform="translate(1090,110) scale(20)"/>
+    <use href="#star" transform="translate(110,1490) scale(20)"/>
+    <use href="#star" transform="translate(1090,1490) scale(20)"/>
+  </g>
+
+  <!-- top line -->
+  <g fill="url(#gold)">
+    <use href="#star" transform="translate(240,196) scale(14)"/>
+    <use href="#star" transform="translate(960,196) scale(14)"/>
+  </g>
+  <text x="600" y="212" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" letter-spacing="6" fill="#f7e7a1">FROHE WEIHNACHTEN</text>
+
+  <!-- Wichtel -->
+  <g>
+    <path d="M600,300 C640,420 720,600 775,748 L425,748 C480,600 560,420 600,300 Z" fill="url(#hat)"/>
+    <g fill="#f3d77b" opacity="0.9">
+      <use href="#star" transform="translate(560,560) scale(16)"/>
+      <use href="#star" transform="translate(650,640) scale(12)"/>
+      <use href="#star" transform="translate(610,450) scale(10)"/>
+    </g>
+    <circle cx="600" cy="298" r="28" fill="#f6f1e6"/>
+    <path d="M440,770 C428,900 540,952 600,968 C660,952 772,900 760,770 Z" fill="#f6f1e6"/>
+    <path d="M470,800 C470,880 540,920 600,935 M730,800 C730,880 660,920 600,935" fill="none" stroke="#ddd5c4" stroke-width="5"/>
+    <rect x="405" y="722" width="390" height="60" rx="30" fill="#f6f1e6"/>
+    <circle cx="600" cy="800" r="52" fill="#ec9c80"/>
+    <circle cx="583" cy="782" r="14" fill="#ffffff" opacity="0.55"/>
+  </g>
+
+  <!-- title -->
+  <g font-family="Georgia, 'Times New Roman', serif" font-weight="bold" text-anchor="middle" fill="url(#gold)" stroke="#5a3d08" stroke-width="2">
+    <text x="600" y="1112" font-size="150" letter-spacing="10">WICHTEL</text>
+    <text x="600" y="1258" font-size="132" letter-spacing="6">GUTSCHEIN</text>
+  </g>
+
+  <text x="600" y="1362" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="72" fill="#fbf3dd">von Elisabeth</text>
+
+  <line x1="380" y1="1410" x2="820" y2="1410" stroke="url(#gold)" stroke-width="3"/>
+  <use href="#glint" transform="translate(600,1410) scale(16)" fill="#f7e7a1"/>
+
+  <text x="600" y="1478" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="48" fill="#f7ecd2">gilt für: 1x Überraschung</text>
+</svg>
